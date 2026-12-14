@@ -1,5 +1,7 @@
 # 同步排练
 
+[在线试奏](https://2647736275-prog.github.io/sync-rehearsal/)　·　[下载 Windows 主持版](https://github.com/2647736275-prog/sync-rehearsal/releases/latest/download/SyncRehearsal-Windows-x64.zip)　·　[查看现场操作指南](https://2647736275-prog.github.io/sync-rehearsal/guide.html)
+
 一台电脑主持，全员用手机或平板扫码看自己的分谱。主持人统一控制预备拍、播放、暂停、继续、定位和回到开头。适合乐队在同一个 Wi-Fi 或热点内排练，无需云服务器和在线账号。
 
 ## 选择版本
