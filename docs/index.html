@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>同步排练</title>
+<link rel="icon" href="./mark.svg">
+<link rel="stylesheet" href="./reader.css">
+<link rel="stylesheet" href="./studio.css">
+</head><body>
+<main id="catalog">
+<header class="brand"><b><img width="34" height="34" src="./mark.svg" alt="">同步排练</b>
+<button class="link" id="help">如何使用</button></header>
+<div class="stage">
+<div id="intro" class="row"><div><div class="mode" id="mode">正在准备</div>
+<h1 id="title">准备排练</h1></div>
+<button type="button" id="demo" class="link" hidden>▷　试奏示例</button></div>
+<p role="status" id="status"></p>
+<form id="setup" hidden>
+<section>
+<label class="song">曲名<input id="song" maxlength="80" placeholder="未命名曲目"></label>
+<div class="params">
+<label>速度 · BPM<input id="bpm" type="number" min="30" max="240" required value="96"></label>
+<label>每小节拍数<input id="meter" type="number" min="1" max="16" required value="4"></label>
+<label>总小节数<input id="bars" type="number" min="1" max="3000" required value="16"></label>
+<label>预备小节<input id="countin" type="number" min="1" max="16" required value="2"></label>
+</div>
+<p>总小节数包含反复段落。每次开始和继续都会先打预备拍。</p>
+</section>
+<section>
+<div id="parts"></div>
+<button id="add" type="button" class="link" hidden>＋ 添加乐手分谱</button>
+<label id="network" hidden>排练网卡<select id="ip"></select></label>
+<p id="formats"></p>
+<button type="submit" class="primary" id="launch">开始练习</button>
+</section>
+</form>
+<form id="join" hidden>
+<label>一次性入场码<input id="code" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required autocomplete="off" placeholder="10 位数字"></label>
+<button class="primary">进入排练</button>
+</form>
+<div id="ongoing" hidden><button id="again" class="primary">打开分谱</button> <button id="finish">结束并清空</button></div>
+<aside id="about" hidden>想和朋友合奏？<a id="source" href="./guide.html">获取局域网主持版 ↗</a></aside>
+</div>
+</main>
+<dialog id="guide"><h2>开始前</h2>
+<p>单人练习可直接打开谱子。图片谱和 PDF 请填准总小节数，必要时在读谱设置中校准谱行。</p>
+<p>合奏时，主持人在电脑运行局域网版，给每个声部选谱，选择热点网卡。点击「设备入场」，让同一网络下的乐手分别扫码。核对证书后，乐手点「准备」。</p>
+<p>主持人点「开始主持」，等所有乐手就绪再点「开始」。结束后清空房间，或关闭主持端程序。离开网页不会自动关停程序。</p>
+<button class="primary dismiss">知道了</button></dialog>
+<dialog id="pair"><div class="row"><h2>设备入场</h2><button class="dismiss">关闭</button></div>
+<label>分配声部<select id="voice"></select></label>
+<div id="matrix"></div><strong id="digits"></strong><p id="expiry" role="status"></p>
+<button class="primary" id="issue">生成新码</button><details><summary>查看证书指纹</summary><small id="fingerprint"></small></details></dialog>
+<section id="reader" hidden aria-label="读谱">
+ <header class="row"><button id="back">返回</button><b id="caption"></b><span id="sync"></span><button id="devicePair" hidden>设备入场</button><button id="focus">全屏</button></header>
+ <div id="paper"><div id="pages"></div></div>
+ <aside id="options">
+   <label>速度<input type="number" id="speed" min="30" max="240" required> BPM</label>
+   <label>预备<input id="count" type="number" min="1" max="16" required> 小节</label>
+   <label><input type="checkbox" id="clicks" checked>节拍器</label>
+   <label id="synthLabel"><input type="checkbox" id="synth">MIDI 试听</label>
+   <label>显示<select id="zoom"><option value="auto">适合三行</option><option value="two">适合两行</option><option value="0.75">75%</option><option value="1">100%</option><option value="1.3">130%</option><option value="1.6">160%</option><option value="2">200%</option></select></label>
+   <button id="align" hidden>校准谱行</button>
+   <label>定位至<input id="bar" type="number" min="1" value="1">小节</label><button id="seek">跳转</button>
+ </aside>
+ <footer>
+  <div class="row"><span id="prelude" hidden></span><strong id="progress"></strong><div id="lights"></div><button id="settings">设置</button></div>
+  <div class="row"><button id="stop">回到开头</button><button id="start" class="primary">开始</button><button id="end" hidden>结束排练</button></div>
+ </footer>
+</section>
+<p role="alert" id="notice" hidden></p>
+<script src="./qr.js"></script><script src="./reader.js"></script><script src="./studio.js"></script>
+</body></html>
